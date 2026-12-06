@@ -8,12 +8,12 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@caido/sdk-frontend": "0.57.1",
+    "@caido/sdk-frontend": "0.59.0",
     "caido-lookup-backend": "*"
   },
   "devDependencies": {
-    "@types/node": "^26.1.2",
+    "@types/node": "^26.6.6",
     "typescript": "^5.4.5",
-    "vite": "^8.1.5"
+    "vite": "^8.3.5"
   }
 }
