@@ -1,5 +1,9 @@
-import { test, expect, describe, afterEach } from "bun:test";
-import { lookup } from "./index.ts";
+import { test, expect, describe, afterEach, mock } from "bun:test";
+
+// The real ./http re-exports fetch from "caido:http", which only exists inside Caido.
+// Route it to globalThis.fetch so each test can stub that.
+mock.module("./http", () => ({ fetch: (url: any, init: any) => globalThis.fetch(url, init) }));
+const { lookup } = await import("./index.ts");
 import type { LookupApiResponse } from "./types";
 
 // A body recorded verbatim from lookup.disclose.io (2026-07-05) — pins the contract.

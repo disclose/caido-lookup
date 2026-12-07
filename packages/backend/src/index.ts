@@ -1,6 +1,8 @@
 /// <reference types="@caido/sdk-backend" />
 import type { DefineAPI, SDK } from "caido:plugin";
 
+import { fetch } from "./http";
+
 import type {
   Contact,
   LookupApiResponse,
@@ -22,7 +24,9 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 /**
  * Calls the lookup.disclose.io attribution API for a single asset.
  *
- * Runs in the Caido backend (LLRT) runtime, which provides a global `fetch`.
+ * Runs in the Caido backend runtime. `fetch` comes from the "caido:http" module
+ * (see ./http.ts): Caido 0.60 has no global `fetch`, and calling one fails
+ * with "fetch is not defined".
  * The lookup API is free, CORS-open and unauthenticated, so no key is sent.
  * All failure modes are caught and returned as a renderable `{ ok: false }`
  * result rather than thrown, so the frontend never sees an unhandled error.
@@ -46,7 +50,9 @@ export async function lookup(sdk: SDK, input: string): Promise<LookupResult> {
         "User-Agent": `${CLIENT_ID} (+https://github.com/disclose/caido-lookup)`,
         "X-Lookup-Client": CLIENT_ID,
       },
-      body: JSON.stringify({ input: asset }),
+      // caido:http types the body as Blob, but Caido 0.60.0 sends a string body as-is
+      // (checked live 2026-12-07); keep the string rather than an untested Blob.
+      body: JSON.stringify({ input: asset }) as unknown as Blob,
       signal: controller.signal,
     });
 
