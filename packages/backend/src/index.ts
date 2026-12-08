@@ -17,7 +17,7 @@ const REQUEST_TIMEOUT_MS = 60_000;
 // The service sheds load with 503 + Retry-After when every lookup slot is busy.
 // Retry once after the advertised delay (capped) before reporting failure.
 const BUSY_RETRY_MAX_WAIT_S = 15;
-const CLIENT_ID = "caido-lookup/0.2.1";
+const CLIENT_ID = "caido-lookup/0.2.2";
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 

@@ -93,9 +93,9 @@ describe("backend lookup()", () => {
     });
     await lookup(sdk, "github.com");
     expect(sentHeaders?.get("user-agent")).toBe(
-      "caido-lookup/0.2.1 (+https://github.com/disclose/caido-lookup)",
+      "caido-lookup/0.2.2 (+https://github.com/disclose/caido-lookup)",
     );
-    expect(sentHeaders?.get("x-lookup-client")).toBe("caido-lookup/0.2.1");
+    expect(sentHeaders?.get("x-lookup-client")).toBe("caido-lookup/0.2.2");
     expect(sentHeaders?.get("authorization")).toBeNull();
   });
 
