@@ -1,5 +1,9 @@
-import { test, expect, describe, afterEach } from "bun:test";
-import { lookup } from "./index.ts";
+import { test, expect, describe, afterEach, mock } from "bun:test";
+
+// The real ./http re-exports fetch from "caido:http", which only exists inside Caido.
+// Route it to globalThis.fetch so each test can stub that.
+mock.module("./http", () => ({ fetch: (url: any, init: any) => globalThis.fetch(url, init) }));
+const { lookup } = await import("./index.ts");
 import type { LookupApiResponse } from "./types";
 
 // A body recorded verbatim from lookup.disclose.io (2026-07-05) — pins the contract.
@@ -89,9 +93,9 @@ describe("backend lookup()", () => {
     });
     await lookup(sdk, "github.com");
     expect(sentHeaders?.get("user-agent")).toBe(
-      "caido-lookup/0.2.1 (+https://github.com/disclose/caido-lookup)",
+      "caido-lookup/0.2.2 (+https://github.com/disclose/caido-lookup)",
     );
-    expect(sentHeaders?.get("x-lookup-client")).toBe("caido-lookup/0.2.1");
+    expect(sentHeaders?.get("x-lookup-client")).toBe("caido-lookup/0.2.2");
     expect(sentHeaders?.get("authorization")).toBeNull();
   });
 
